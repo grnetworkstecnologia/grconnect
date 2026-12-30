@@ -1,0 +1,13 @@
+services:
+  grconnect:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "8791"
+    # Só este computador enxerga a porta. Para abrir ao público, use um domínio com https na frente.
+    ports: ["127.0.0.1:8791:8791"]
+    volumes: ["dados:/app/dados"]
+volumes:
+  dados:
